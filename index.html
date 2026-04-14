@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitality | 스마트 건강 관리</title>
+    <meta name="description" content="매일매일 당신의 건강을 스마트하게 관리하는 프리미엄 웹 서비스입니다. BMI 계산, 수분 섭취량 기록 등 필수 건강 툴을 경험하세요.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+    
+    <nav class="navbar">
+        <div class="logo">Vitality<span>.</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">홈</a></li>
+            <li><a href="#bmi">BMI 계산기</a></li>
+            <li><a href="#water">수분 트래커</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <span class="badge">건강한 삶의 시작</span>
+                <h1>당신의 <strong>건강 데이터</strong>를<br>아름답게 관리하세요</h1>
+                <p>프리미엄 디자인과 직관적인 데이터 분석. Vitality와 함께 당신의 신체 상태를 정밀하게 추적하고 더 나은 라이프스타일을 설계하세요.</p>
+                <button class="btn-primary" onclick="document.getElementById('bmi').scrollIntoView({behavior: 'smooth'})">시작하기</button>
+            </div>
+            <div class="hero-image">
+                <div class="glass-card mockup-card">
+                    <div class="mockup-header">
+                        <div class="dot red"></div>
+                        <div class="dot yellow"></div>
+                        <div class="dot green"></div>
+                    </div>
+                    <div class="mockup-content">
+                        <h3>일일 목표 달성률</h3>
+                        <div class="progress-ring">
+                            <svg viewBox="0 0 100 100">
+                                <circle class="ring-bg" cx="50" cy="50" r="40"></circle>
+                                <circle class="ring-progress" cx="50" cy="50" r="40"></circle>
+                            </svg>
+                            <span class="progress-text">85%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BMI Calculator Section -->
+        <section id="bmi" class="bmi-section">
+            <div class="section-title">
+                <h2>스마트 BMI 측정</h2>
+                <p>정확한 수치로 당신의 체질량 지수를 확인하세요.</p>
+            </div>
+            
+            <div class="bmi-container glass-card">
+                <div class="input-group">
+                    <label>키 (cm)</label>
+                    <input type="number" id="height" placeholder="예: 175" />
+                </div>
+                <div class="input-group">
+                    <label>몸무게 (kg)</label>
+                    <input type="number" id="weight" placeholder="예: 70" />
+                </div>
+                <button class="btn-primary w-full" onclick="calculateBMI()">결과 확인</button>
+                
+                <div id="bmi-result" class="result-box hidden">
+                    <div class="result-score">
+                        <h3 id="bmi-value">--</h3>
+                        <span id="bmi-status" class="status-badge">상태</span>
+                    </div>
+                    <div class="bmi-scale">
+                        <div class="scale-item low">저체중</div>
+                        <div class="scale-item normal">정상</div>
+                        <div class="scale-item high">과체중</div>
+                        <div class="scale-item obese">비만</div>
+                        <div class="marker" id="bmi-marker"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Water Tracker Section -->
+        <section id="water" class="water-section">
+            <div class="section-title">
+                <h2>수분 트래커</h2>
+                <p>하루 권장 섭취량 달성으로 변화를 느껴보세요.</p>
+            </div>
+            <div class="water-container glass-card">
+                <div class="water-info">
+                    <span class="water-amount"><strong id="current-water">0</strong> / 2000 ml</span>
+                    <button class="btn-secondary" onclick="addWater()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> +250ml 추가</button>
+                    <button class="btn-reset" onclick="resetWater()">초기화</button>
+                </div>
+                <div class="water-bottle">
+                    <div class="water-fill" id="water-fill"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
